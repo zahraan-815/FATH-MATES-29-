@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FATH MATES | Academic Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* Modern CSS Variables - Enhanced */
+:root {
+  --bg-primary: #0a0c10;
+  --bg-secondary: #111827;
+  --bg-card: #1a1f2e;
+  --bg-input: #1f2937;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent-primary: #10b981;
+  --accent-secondary: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.2);
+  --accent-glow-strong: rgba(16, 185, 129, 0.4);
+  --danger: #ef4444;
+  --danger-glow: rgba(239, 68, 68, 0.15);
+  --warning: #f59e0b;
+  --warning-glow: rgba(245, 158, 11, 0.15);
+  --info: #3b82f6;
+  --info-glow: rgba(59, 130, 246, 0.15);
+  --purple: #8b5cf6;
+  --purple-glow: rgba(139, 92, 246, 0.15);
+  --pink: #ec4899;
+  --pink-glow: rgba(236, 72, 153, 0.15);
+  --border-color: #374151;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+  --transition-fast: 150ms;
+  --transition-normal: 250ms;
+  --transition-slow: 350ms;
+}
+
+.light {
+  --bg-primary: #f3f4f6;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f9fafb;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --accent-primary: #059669;
+  --accent-secondary: #047857;
+  --accent-glow: rgba(5, 150, 105, 0.1);
+  --border-color: #e5e7eb;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Modern Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 8px var(--accent-glow); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+.slide-up { animation: slideUp 0.4s ease forwards; }
+.slide-left { animation: slideInLeft 0.4s ease forwards; }
+.pulse-btn { animation: pulseGlow 1.5s infinite; }
+.float-animation { animation: float 3s ease-in-out infinite; }
+
+/* Modern Card Design */
+.modern-card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-normal) cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.modern-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-primary));
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.modern-card:hover::before {
+  transform: translateX(0);
+}
+
+.modern-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--accent-glow);
+}
+
+/* Modern Input */
+.modern-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.modern-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Modern Button */
+.modern-btn {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.modern-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.modern-btn:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.modern-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+.modern-btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modern-btn-outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-glow);
+}
+
+.modern-btn-danger {
+  background: linear-gradient(135deg, var(--danger), #dc2626);
+}
+
+.modern-btn-danger:hover {
+  box-shadow: 0 8px 25px var(--danger-glow);
+}
+
+/* Sidebar Navigation */
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  margin: 4px 0;
+}
+
+.sidebar-nav-item:hover {
+  background: var(--accent-glow);
+  color: var(--accent-primary);
+  transform: translateX(4px);
+}
+
+.sidebar-nav-item.active {
+  background: var(--accent-glow);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Avatar */
+.avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.avatar:hover { transform: scale(1.05); }
+.avatar-sm { width: 40px; height: 40px; font-size: 14px; }
+.avatar-lg { width: 80px; height: 80px; font-size: 28px; }
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-admin { background: var(--warning-glow); color: var(--warning); }
+.badge-member { background: var(--accent-glow); color: var(--accent-primary); }
+.badge-pending { background: var(--warning-glow); color: var(--warning); }
+.badge-approved { background: var(--accent-glow); color: var(--accent-primary); }
+.badge-rejected { background: var(--danger-glow); color: var(--danger); }
+
+/* Tab */
+.modern-tab {
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.modern-tab.active {
+  background: var(--accent-glow);
+  color: var(--accent-primary);
+}
+
+/* Toast */
+.modern-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  padding: 14px 24px;
+  border-radius: 1rem;
+  z-index: 9999;
+  transform: translateX(130%);
+  transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(12px);
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+}
+
+.modern-toast.show { transform: translateX(0); }
+.toast-success { background: rgba(6, 95, 70, 0.9); color: #a7f3d0; border-left: 3px solid #10b981; }
+.toast-error { background: rgba(127, 29, 29, 0.9); color: #fca5a5; border-left: 3px solid #ef4444; }
+
+/* Progress Bar */
+.progress-container {
+  height: 4px;
+  background: var(--bg-input);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+  display: none;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* Stats Card */
+.stat-card {
+  background: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-glow);
+}
+
+/* Login Page */
+.login-bg {
+  background: linear-gradient(135deg, rgba(10, 12, 16, 0.95), rgba(17, 24, 39, 0.98)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.light .login-bg {
+  background: linear-gradient(135deg, rgba(243, 244, 246, 0.95), rgba(255, 255, 255, 0.98)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format');
+}
+
+/* Dashboard Background */
+.dash-bg {
+  background: linear-gradient(125deg, rgba(10, 12, 16, 0.94), rgba(17, 24, 39, 0.96)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+}
+
+.light .dash-bg {
+  background: linear-gradient(125deg, rgba(243, 244, 246, 0.94), rgba(255, 255, 255, 0.96)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format');
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 3px; }
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .mobile-nav { display: flex !important; position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); backdrop-filter: blur(10px); border-top: 1px solid var(--border-color); padding: 8px; justify-content: space-around; z-index: 20; }
+  .mobile-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; color: var(--text-muted); padding: 8px; border-radius: 12px; transition: all 0.2s; cursor: pointer; }
+  .mobile-nav button.active { color: var(--accent-primary); background: var(--accent-glow); }
+  .mobile-nav button i { font-size: 20px; }
+  .mobile-nav button span { font-size: 10px; }
+  .main-content { padding-bottom: 70px; }
+}
+
+/* Loading Spinner */
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: rotate 0.6s linear infinite;
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.light .glass {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN PANEL -->
+<div id="pg-login" class="login-bg min-h-screen flex items-center justify-center">
+<div class="glass rounded-2xl p-8 max-w-md w-full shadow-2xl slide-up">
+<div class="text-center mb-6">
+<div class="w-20 h-20 rounded-2xl mb-4 mx-auto flex items-center justify-center pulse-btn" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))">
+<i class="fas fa-users text-3xl text-white"></i>
+</div>
+<h1 class="text-3xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">FATH MATES</h1>
+<p class="text-sm mt-2 text-[var(--text-muted)]">Academic Portal • Cloud Sync</p>
+</div>
+<div class="flex items-center justify-center gap-2 mb-6 text-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-[var(--text-secondary)]">Firebase Live — Cross Device</span>
+</div>
+<form onsubmit="event.preventDefault();doLogin();">
+<div class="mb-4">
+<label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Username / Admission No</label>
+<input type="text" id="l-user" class="modern-input" placeholder="ADMINISTRATOR" autocomplete="off">
+</div>
+<div class="mb-6">
+<label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Password</label>
+<input type="password" id="l-pass" class="modern-input" placeholder="••••••">
+</div>
+<button type="submit" class="modern-btn w-full" id="l-btn">Sign In →</button>
+</form>
+</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="pg-app" style="display:none">
+<div class="flex min-h-screen dash-bg">
+<!-- Sidebar -->
+<aside class="sidebar w-64 flex flex-col glass border-r border-[var(--border-color)]">
+<div class="p-5 border-b border-[var(--border-color)]">
+<div class="font-bold text-lg text-center">
+<i class="fas fa-users mr-2 text-emerald-500"></i>FATH MATES
+</div>
+</div>
+<div class="p-4 border-b border-[var(--border-color)] flex items-center gap-3">
+<div id="sb-av" class="avatar avatar-sm"></div>
+<div>
+<div id="sb-nm" class="font-semibold text-sm"></div>
+<div id="sb-rl" class="badge mt-1"></div>
+</div>
+</div>
+<nav class="flex-1 p-3 overflow-y-auto" id="sb-nav"></nav>
+<div class="p-3 border-t border-[var(--border-color)]">
+<div class="sidebar-nav-item text-red-400" onclick="doLogout()">
+<i class="fas fa-sign-out-alt"></i><span>Logout</span>
+</div>
+</div>
+</aside>
+
+<!-- Main Content -->
+<div class="flex-1 overflow-y-auto">
+<div id="mc" class="p-6 max-w-7xl mx-auto"></div>
+</div>
+</div>
+
+<!-- Mobile Navigation -->
+<div class="mobile-nav hidden" id="mob-nav"></div>
+</div>
+<div id="toasts"></div>
+
+<!-- Firebase SDKs -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, collection, doc, setDoc, getDoc, getDocs, query, where, orderBy, deleteDoc, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCJHDhPWlKYeSOdthFP0yYHIMlq8-e7Ms8",
+    authDomain: "fath-mates-a361c.firebaseapp.com",
+    projectId: "fath-mates-a361c",
+    storageBucket: "fath-mates-a361c.firebasestorage.app",
+    messagingSenderId: "464026622864",
+    appId: "1:464026622864:web:a8aa37978ca931fef3f115"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+
+  const USERS_COLLECTION = "portal_users";
+  const ANNOUNCEMENTS_COLLECTION = "portal_announcements";
+  const EVENTS_COLLECTION = "portal_events";
+  const FILES_COLLECTION = "portal_files";
+  const SETTINGS_COLLECTION = "portal_settings";
+
+  window.db = db;
+  window.storage = storage;
+  window.USERS_COLLECTION = USERS_COLLECTION;
+  window.ANNOUNCEMENTS_COLLECTION = ANNOUNCEMENTS_COLLECTION;
+  window.EVENTS_COLLECTION = EVENTS_COLLECTION;
+  window.FILES_COLLECTION = FILES_COLLECTION;
+  window.SETTINGS_COLLECTION = SETTINGS_COLLECTION;
+
+  window.saveUserToFirestore = async (userId, userData) => {
+    try { await setDoc(doc(db, USERS_COLLECTION, userId), userData); return true; } 
+    catch(e) { console.error(e); return false; }
+  };
+  window.getUserFromFirestore = async (userId) => {
+    try { const snap = await getDoc(doc(db, USERS_COLLECTION, userId)); return snap.exists() ? snap.data() : null; } 
+    catch(e) { return null; }
+  };
+  window.getAllUsersFromFirestore = async () => {
+    try { const snapshot = await getDocs(collection(db, USERS_COLLECTION)); const users = {}; snapshot.forEach(doc => { users[doc.id] = doc.data(); }); return users; } 
+    catch(e) { return {}; }
+  };
+  window.deleteUserFromFirestore = async (userId) => {
+    try { await deleteDoc(doc(db, USERS_COLLECTION, userId)); return true; } catch(e) { return false; }
+  };
+  
+  window.getPortalSettings = async () => {
+    try { const snap = await getDoc(doc(db, SETTINGS_COLLECTION, "portal_bg")); return snap.exists() ? snap.data() : { loginBg: "", dashboardBg: "" }; } 
+    catch(e) { return { loginBg: "", dashboardBg: "" }; }
+  };
+  window.savePortalSettings = async (settings) => {
+    try { await setDoc(doc(db, SETTINGS_COLLECTION, "portal_bg"), settings); return true; } catch(e) { return false; }
+  };
+  
+  window.saveAnnouncementToFirestore = async (ann) => {
+    try { await addDoc(collection(db, ANNOUNCEMENTS_COLLECTION), ann); return true; } catch(e) { return false; }
+  };
+  window.getAnnouncementsFromFirestore = async () => {
+    try { const q = query(collection(db, ANNOUNCEMENTS_COLLECTION), orderBy("timestamp", "desc")); const snap = await getDocs(q); let list = []; snap.forEach(doc => list.push({ id: doc.id, ...doc.data() })); return list; } 
+    catch(e) { return []; }
+  };
+  window.deleteAnnouncementFromFirestore = async (id) => {
+    try { await deleteDoc(doc(db, ANNOUNCEMENTS_COLLECTION, id)); return true; } catch(e) { return false; }
+  };
+  window.saveEventToFirestore = async (ev) => {
+    try { await addDoc(collection(db, EVENTS_COLLECTION), ev); return true; } catch(e) { return false; }
+  };
+  window.getEventsFromFirestore = async () => {
+    try { const q = query(collection(db, EVENTS_COLLECTION), orderBy("date", "desc")); const snap = await getDocs(q); let list = []; snap.forEach(doc => list.push({ id: doc.id, ...doc.data() })); return list; } 
+    catch(e) { return []; }
+  };
+  window.deleteEventFromFirestore = async (id) => {
+    try { await deleteDoc(doc(db, EVENTS_COLLECTION, id)); return true; } catch(e) { return false; }
+  };
+  
+  window.uploadFileToFirebase = async (file, folder, userId) => {
+    if (!file) return null;
+    const timestamp = Date.now();
+    const safeName = `${timestamp}_${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+    const storagePath = `portal/${folder}/${userId}/${safeName}`;
+    const storageRef = ref(storage, storagePath);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+    return new Promise((resolve, reject) => {
+      uploadTask.on('state_changed', 
+        (snapshot) => { const prog = (snapshot.bytesTransferred / snapshot.totalBytes) * 100; if (window.onUploadProgress) window.onUploadProgress(prog); },
+        (err) => reject(err),
+        async () => {
+          const url = await getDownloadURL(uploadTask.snapshot.ref);
+          const fileData = { fileName: file.name, storagePath, downloadURL: url, fileSize: file.size, fileType: file.type, folder, userId, uploadedAt: new Date().toISOString(), uploadedTimestamp: timestamp };
+          const docRef = await addDoc(collection(db, FILES_COLLECTION), fileData);
+          resolve({ id: docRef.id, ...fileData });
+        }
+      );
+    });
+  };
+  
+  window.uploadBackgroundImage = async (file, type) => {
+    if (!file) return null;
+    const timestamp = Date.now();
+    const safeName = `bg_${type}_${timestamp}_${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+    const storagePath = `portal/backgrounds/${safeName}`;
+    const storageRef = ref(storage, storagePath);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+    return new Promise((resolve, reject) => {
+      uploadTask.on('state_changed', 
+        (snapshot) => { const prog = (snapshot.bytesTransferred / snapshot.totalBytes) * 100; if (window.onBgUploadProgress) window.onBgUploadProgress(prog, type); },
+        (err) => reject(err),
+        async () => {
+          const url = await getDownloadURL(uploadTask.snapshot.ref);
+          resolve(url);
+        }
+      );
+    });
+  };
+  
+  window.getUserFilesFromFirebase = async (userId) => {
+    try { const q = query(collection(db, FILES_COLLECTION), where("userId", "==", userId), orderBy("uploadedTimestamp", "desc")); const snap = await getDocs(q); let files = []; snap.forEach(doc => files.push({ id: doc.id, ...doc.data() })); return files; } 
+    catch(e) { return []; }
+  };
+  window.deleteFileFromFirebase = async (fileId, storagePath) => {
+    try { await deleteObject(ref(storage, storagePath)); await deleteDoc(doc(db, FILES_COLLECTION), fileId); return true; } 
+    catch(e) { return false; }
+  };
+  console.log("🔥 Firebase ready");
+</script>
+
+<script>
+// FATH MATES - Complete Portal with Modern Styling
+let CU = null, CV = 'dashboard', VA = null, PT = 'details', theme = 'dark';
+let allUsers = {}, announcements = [], events = [], userFiles = [], portalSettings = { loginBg: "", dashboardBg: "" };
+
+async function loadPortalSettings() {
+  portalSettings = await window.getPortalSettings();
+  applyBackgrounds();
+}
+
+function applyBackgrounds() {
+  let loginDiv = document.getElementById('pg-login');
+  let dashDiv = document.querySelector('.dash-bg');
+  if(loginDiv && portalSettings.loginBg && portalSettings.loginBg.trim() !== "") {
+    loginDiv.style.background = `linear-gradient(135deg, rgba(10,12,16,0.95), rgba(17,24,39,0.98)), url('${portalSettings.loginBg}')`;
+    loginDiv.style.backgroundSize = "cover";
+    loginDiv.style.backgroundPosition = "center";
+  }
+}
+
+try { let saved = localStorage.getItem('portal_theme'); if(saved) theme = saved; } catch(e) {}
+document.body.classList.toggle('light', theme === 'light');
+
+function toggleTheme() { 
+  theme = theme === 'dark' ? 'light' : 'dark'; 
+  document.body.classList.toggle('light'); 
+  localStorage.setItem('portal_theme', theme); 
+  render(); 
+}
+
+function toast(msg, type) {
+  let c = document.getElementById('toasts');
+  let d = document.createElement('div');
+  d.className = `modern-toast ${type === 'ok' ? 'toast-success' : 'toast-error'}`;
+  d.innerHTML = `<i class="fas ${type === 'ok' ? 'fa-check-circle' : 'fa-times-circle'}"></i> ${msg}`;
+  c.appendChild(d);
+  setTimeout(() => d.classList.add('show'), 10);
+  setTimeout(() => { d.classList.remove('show'); setTimeout(() => d.remove(), 300); }, 2800);
+}
+
+const colorArr = ['#10b981','#3b82f6','#8b5cf6','#ec4899','#f59e0b','#06b6d4'];
+function avatarColor(id) { let h = 0; for(let i=0;i<String(id).length;i++) h = String(id).charCodeAt(i)+((h<<5)-h); return colorArr[Math.abs(h)%colorArr.length]; }
+function avatarInitials(u, id) { if(u.details?.fullName?.trim()) { let parts = u.details.fullName.trim().split(/\s+/); return parts.length>=2 ? (parts[0][0]+parts[parts.length-1][0]).toUpperCase() : parts[0][0].toUpperCase(); } return u.role==='admin' ? 'AD' : String(id).slice(0,2).toUpperCase(); }
+function avatarHtml(u, id, cls='avatar-sm') { return `<div class="avatar ${cls}" style="background:${avatarColor(id)}">${avatarInitials(u,id)}</div>`; }
+
+function calcPoints(u) {
+  if(u.role === 'admin') return 999;
+  let pts = 0;
+  let fields = ['fullName','dob','class','guardian','phone','address'];
+  let filled = 0;
+  for(let f of fields) if(u.details?.[f]?.trim()) filled++;
+  pts += Math.round((filled/fields.length)*40);
+  pts += Math.min((u.skills||[]).length,5)*5;
+  if(u.achievements) for(let ach of u.achievements) if(ach.status === 'approved') pts += 15;
+  return pts;
+}
+
+function displayName(u, id) { return u.details?.fullName?.trim() || (u.role==='admin' ? 'Administrator' : id); }
+
+function defaultUserStruct(id) { 
+  return { 
+    password: id === 'ADMINISTRATOR' ? 'Anshif@29' : id+'@fath', 
+    role: id === 'ADMINISTRATOR' ? 'admin' : 'member', 
+    details: { fullName: id === 'ADMINISTRATOR' ? 'Administrator' : '', dob: '', class: '', guardian: '', motherName: '', phone: '', address: '', email: '', bloodGroup: '' }, 
+    skills: [], 
+    achievements: [] 
+  }; 
+}
+
+async function doLogin() {
+  let un = document.getElementById('l-user').value.trim().toUpperCase();
+  let pw = document.getElementById('l-pass').value;
+  let btn = document.getElementById('l-btn');
+  if(!un || !pw) { toast('Enter credentials','err'); return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Verifying...';
+  try {
+    let userData = await window.getUserFromFirestore(un);
+    if(!userData && un === 'ADMINISTRATOR') {
+      let newAdmin = defaultUserStruct('ADMINISTRATOR');
+      await window.saveUserToFirestore('ADMINISTRATOR', newAdmin);
+      userData = newAdmin;
+    } else if(!userData) { toast('User not found.','err'); btn.disabled=false; btn.innerHTML='Sign In'; return; }
+    if(userData.password === pw) { CU = un; await loadAllData(); await loadPortalSettings(); showApp(); }
+    else toast('Wrong password','err');
+  } catch(e) { toast('Firebase error','err'); }
+  btn.disabled=false; btn.innerHTML='Sign In';
+}
+
+async function loadAllData() {
+  allUsers = await window.getAllUsersFromFirestore();
+  announcements = await window.getAnnouncementsFromFirestore();
+  events = await window.getEventsFromFirestore();
+  if(CU !== 'ADMINISTRATOR') userFiles = await window.getUserFilesFromFirebase(CU);
+}
+
+function showApp() { 
+  document.getElementById('pg-login').style.display='none'; 
+  document.getElementById('pg-app').style.display='block'; 
+  updateSidebar(); 
+  nav('dashboard'); 
+}
+
+function updateSidebar() { 
+  let u = allUsers[CU]; 
+  if(u){ 
+    let avDiv = document.getElementById('sb-av'); 
+    if(avDiv) avDiv.outerHTML = avatarHtml(u,CU,'avatar-sm').replace('class="avatar avatar-sm"','id="sb-av" class="avatar avatar-sm"'); 
+    document.getElementById('sb-nm').innerText = displayName(u,CU); 
+    let rb = document.getElementById('sb-rl'); 
+    rb.className = `badge ${u.role==='admin'?'badge-admin':'badge-member'}`; 
+    rb.innerText = u.role==='admin'?'Admin':'Adno: '+CU; 
+  } 
+  buildNav(); 
+  buildMob(); 
+}
+
+function buildNav() {
+  let u = allUsers[CU]; if(!u) return;
+  let navList = [
+    {id:'dashboard',icon:'fa-th-large',label:'Dashboard'},
+    {id:'members',icon:'fa-users',label:'Members'},
+    {id:'documents',icon:'fa-folder-open',label:'Documents'},
+    {id:'announcements',icon:'fa-bullhorn',label:'Announcements'},
+    {id:'leaderboard',icon:'fa-ranking-star',label:'Leaderboard'},
+    {id:'events',icon:'fa-calendar-alt',label:'Events'},
+    {id:'settings',icon:'fa-cog',label:'Settings'}
+  ];
+  let adminNav = [
+    {id:'admin-mem',icon:'fa-user-shield',label:'Manage Members'},
+    {id:'admin-add',icon:'fa-user-plus',label:'Add Member'},
+    {id:'admin-ann',icon:'fa-bullhorn',label:'Post Announcement'},
+    {id:'admin-evt',icon:'fa-calendar-plus',label:'Manage Events'},
+    {id:'admin-approvals',icon:'fa-check-double',label:'Approve Achievements'},
+    {id:'admin-remove-all',icon:'fa-trash-alt',label:'Remove All Members'},
+    {id:'admin-bg',icon:'fa-image',label:'Change Backgrounds'}
+  ];
+  let html = '';
+  for(let n of navList) html += `<div class="sidebar-nav-item ${CV===n.id?'active':''}" onclick="nav('${n.id}')"><i class="fas ${n.icon}"></i><span>${n.label}</span></div>`;
+  if(u.role === 'admin') for(let a of adminNav) html += `<div class="sidebar-nav-item ${CV===a.id?'active':''}" onclick="nav('${a.id}')"><i class="fas ${a.icon}"></i><span>${a.label}</span></div>`;
+  document.getElementById('sb-nav').innerHTML = html;
+}
+
+function buildMob() { 
+  let items = [
+    {id:'dashboard',icon:'fa-th-large',label:'Home'},
+    {id:'members',icon:'fa-users',label:'Members'},
+    {id:'documents',icon:'fa-folder-open',label:'Docs'},
+    {id:'leaderboard',icon:'fa-ranking-star',label:'Rank'},
+    {id:'settings',icon:'fa-cog',label:'Settings'}
+  ]; 
+  let h=''; 
+  for(let i of items) h+=`<button class="${CV===i.id?'active':''}" onclick="nav('${i.id}')"><i class="fas ${i.icon}"></i><span>${i.label}</span></button>`; 
+  let mob=document.getElementById('mob-nav'); 
+  if(mob){ mob.innerHTML=h; mob.style.display='flex'; } 
+}
+
+function nav(v, extra) { CV=v; if(v==='member-detail'){ VA=extra; PT='details'; } buildNav(); buildMob(); render(); }
+
+async function render() { 
+  await loadAllData(); 
+  let c=document.getElementById('mc'); 
+  if(!c) return; 
+  c.classList.add('slide-up'); 
+  if(CV==='dashboard') rDash(c); 
+  else if(CV==='members') rMembers(c,false); 
+  else if(CV==='documents') rDocs(c); 
+  else if(CV==='member-detail') rProfile(c,VA, (CU===VA || allUsers[CU]?.role==='admin')); 
+  else if(CV==='settings') rSettings(c); 
+  else if(CV==='announcements') rAnnounce(c,false); 
+  else if(CV==='leaderboard') rLeaderboard(c); 
+  else if(CV==='events') rEvents(c,false); 
+  else if(CV==='admin-mem') rMembers(c,true); 
+  else if(CV==='admin-add') rAdminAdd(c); 
+  else if(CV==='admin-ann') rAnnounce(c,true); 
+  else if(CV==='admin-evt') rEvents(c,true); 
+  else if(CV==='admin-approvals') rAdminApprovals(c); 
+  else if(CV==='admin-remove-all') rRemoveAllMembers(c); 
+  else if(CV==='admin-bg') rBackgroundChanger(c); 
+  else rDash(c); 
+}
+
+// Dashboard
+function rDash(c){ 
+  let u=allUsers[CU]; 
+  let members=Object.keys(allUsers).filter(k=>k!=='ADMINISTRATOR'); 
+  let pending=0; 
+  for(let m of members){ let ach=allUsers[m]?.achievements||[]; for(let a of ach) if(a.status==='pending') pending++; } 
+  c.innerHTML=`<div class="slide-up">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h1 class="text-3xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">${new Date().getHours()<12?'Good Morning':'Good Afternoon'}, ${displayName(u,CU)}</h1>
+        <p class="text-sm text-[var(--text-muted)] mt-1">⚡ Cloud synced · Real-time leaderboard</p>
+      </div>
+      <button onclick="toggleTheme()" class="modern-btn-outline text-sm"><i class="fas fa-moon"></i></button>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="stat-card"><div class="text-3xl font-bold text-emerald-500">${calcPoints(u)}</div><div class="text-xs text-[var(--text-muted)]">Your Points</div></div>
+      <div class="stat-card"><div class="text-3xl font-bold text-blue-500">${members.length}</div><div class="text-xs text-[var(--text-muted)]">Active Members</div></div>
+      <div class="stat-card"><div class="text-3xl font-bold text-purple-500">${members.reduce((s,m)=>s+(allUsers[m]?.skills?.length||0),0)}</div><div class="text-xs text-[var(--text-muted)]">Skills</div></div>
+      <div class="stat-card"><div class="text-3xl font-bold text-amber-500">${pending}</div><div class="text-xs text-[var(--text-muted)]">Pending</div></div>
+    </div>
+    ${pending>0?'<div class="modern-card mb-6 p-4 bg-amber-500/10"><button class="modern-btn" onclick="nav(\'admin-approvals\')">📋 Review Achievements</button></div>':''}
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="modern-card"><h3 class="font-bold mb-4 text-lg">📢 Recent Announcements</h3>${announcements.slice(0,3).map(a=>`<div class="mb-3 pb-2 border-b border-[var(--border-color)]"><b>${a.title}</b><p class="text-xs text-[var(--text-muted)]">${a.content}</p></div>`).join('')||'<p class="text-[var(--text-muted)]">None</p>'}</div>
+      <div class="modern-card"><h3 class="font-bold mb-4 text-lg">📅 Upcoming Events</h3>${events.slice(0,3).map(e=>`<div class="mb-2"><b>${e.title}</b><p class="text-xs text-[var(--text-muted)]">${e.date}</p></div>`).join('')||'<p class="text-[var(--text-muted)]">None</p>'}</div>
+    </div>
+  </div>`; 
+}
+
+// Settings
+function rSettings(c){ 
+  c.innerHTML=`<div class="modern-card slide-up">
+    <h3 class="text-xl font-bold mb-4">⚙️ Preferences</h3>
+    <button class="modern-btn-outline flex items-center gap-2" onclick="toggleTheme()"><i class="fas fa-moon"></i> Toggle Dark/Light</button>
+    <p class="text-sm mt-5 text-[var(--text-muted)]"><i class="fas fa-cloud-upload-alt mr-2"></i> All data stored in Firebase Cloud — accessible from any browser, any device.</p>
+  </div>`; 
+}
+
+// Remove All Members
+function rRemoveAllMembers(c){
+  c.innerHTML=`<div class="modern-card text-center slide-up">
+    <i class="fas fa-skull-crossbones text-6xl text-red-500 mb-4"></i>
+    <h2 class="text-2xl font-bold mb-3 text-red-500">⚠️ DANGER ZONE ⚠️</h2>
+    <p class="mb-4 text-[var(--text-secondary)]">This will permanently delete <strong>ALL MEMBERS</strong> except Administrator. This action cannot be undone.</p>
+    <div class="flex gap-3 justify-center flex-wrap">
+      <input type="text" id="confirmLock" class="modern-input w-48 text-center" placeholder='Type "DELETE ALL"'>
+      <button class="modern-btn modern-btn-danger" onclick="removeAllMembersSecure()">🔒 Permanently Delete All</button>
+    </div>
+  </div>`;
+}
+
+window.removeAllMembersSecure = async function(){
+  let confirmation = document.getElementById('confirmLock')?.value.trim();
+  if(confirmation !== "DELETE ALL"){ toast('Type "DELETE ALL" to confirm','err'); return; }
+  let members = Object.keys(allUsers).filter(k => k !== 'ADMINISTRATOR');
+  if(members.length === 0){ toast('No members to delete','err'); return; }
+  for(let adno of members){ await window.deleteUserFromFirestore(adno); }
+  await loadAllData();
+  toast(`🗑️ Removed ${members.length} members permanently from cloud`,'ok');
+  render();
+};
+
+// Background Changer
+function rBackgroundChanger(c){
+  c.innerHTML=`<div class="slide-up">
+    <h1 class="text-2xl font-bold mb-5">🎨 Customize Portal Backgrounds</h1>
+    <div class="modern-card mb-5">
+      <h3 class="text-lg font-bold mb-3">🔐 Login Screen Background</h3>
+      <div class="mb-4">
+        <label class="block text-sm font-semibold mb-2 text-[var(--text-secondary)]">📤 Upload from your device:</label>
+        <input type="file" id="loginBgFile" class="modern-input mb-2" accept="image/*">
+        <div id="loginUploadProgress" class="progress-container"><div id="loginProgressFill" class="progress-fill"></div></div>
+        <button class="modern-btn w-full mt-2" onclick="uploadLoginBackground()"><i class="fas fa-cloud-upload-alt mr-2"></i>Upload Image to Cloud</button>
+      </div>
+      <div class="border-t border-[var(--border-color)] my-4"></div>
+      <div><label class="block text-sm font-semibold mb-2 text-[var(--text-secondary)]">🔗 Or enter image URL:</label>
+        <div class="flex gap-2"><input type="text" id="loginBgUrl" class="modern-input flex-1" placeholder="https://example.com/image.jpg" value="${portalSettings.loginBg || ''}"><button class="modern-btn" onclick="updateLoginBg()">Set URL</button></div>
+      </div>
+      <button class="modern-btn-outline mt-3" onclick="resetLoginBg()"><i class="fas fa-undo mr-1"></i>Reset Default</button>
+    </div>
+  </div>`;
+}
+
+window.uploadLoginBackground = async function(){
+  let file = document.getElementById('loginBgFile').files[0];
+  if(!file){ toast('Select an image file first','err'); return; }
+  let progDiv = document.getElementById('loginUploadProgress');
+  let progFill = document.getElementById('loginProgressFill');
+  progDiv.style.display = 'block';
+  window.onBgUploadProgress = function(progress){ progFill.style.width = progress + '%'; };
+  try{
+    let url = await window.uploadBackgroundImage(file, 'login');
+    portalSettings.loginBg = url;
+    await window.savePortalSettings(portalSettings);
+    applyBackgrounds();
+    toast('Login background uploaded successfully!','ok');
+    progDiv.style.display = 'none';
+    progFill.style.width = '0%';
+    document.getElementById('loginBgUrl').value = url;
+    render();
+  } catch(e){ toast('Upload failed: '+e.message,'err'); progDiv.style.display = 'none'; }
+};
+
+window.updateLoginBg = async function(){
+  let url = document.getElementById('loginBgUrl')?.value.trim();
+  if(!url){ toast('Enter image URL','err'); return; }
+  portalSettings.loginBg = url;
+  await window.savePortalSettings(portalSettings);
+  applyBackgrounds();
+  toast('Login background updated!','ok');
+  render();
+};
+window.resetLoginBg = async function(){
+  portalSettings.loginBg = "";
+  await window.savePortalSettings(portalSettings);
+  applyBackgrounds();
+  document.getElementById('loginBgUrl').value = "";
+  toast('Login background reset to default','ok');
+  render();
+};
+
+// Members
+function rMembers(c,isAdmin){ 
+  let mems=Object.keys(allUsers).filter(k=>k!=='ADMINISTRATOR'); 
+  c.innerHTML=`<div class="slide-up">
+    <h1 class="text-2xl font-bold mb-5">${isAdmin?'👑 Manage Members':'👥 Members'} (${mems.length})</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${mems.map(a=>{let m=allUsers[a]; return `<div class="modern-card cursor-pointer group" onclick="nav('member-detail','${a}')"><div class="flex items-center justify-between"><div class="flex items-center gap-3">${avatarHtml(m,a,'avatar-sm')}<div><b class="text-lg">${displayName(m,a)}</b><br><small class="text-[var(--text-muted)]">${a}</small><br><span class="text-emerald-500 font-bold">${calcPoints(m)} pts</span></div></div>${isAdmin?`<button class="modern-btn-outline text-sm p-2" onclick="event.stopPropagation();deleteSingleMember('${a}')"><i class="fas fa-user-slash"></i></button>`:''}</div></div>`;}).join('')}
+    </div>
+  </div>`; 
+}
+
+window.deleteSingleMember = async function(adno){ 
+  if(confirm(`Remove ${adno} permanently?`)){ 
+    await window.deleteUserFromFirestore(adno); 
+    await loadAllData(); 
+    toast(`Removed ${adno} from cloud`,'ok'); 
+    render(); 
+  } 
+};
+
+function rAdminAdd(c){ 
+  c.innerHTML=`<div class="modern-card slide-up">
+    <h2 class="text-xl font-bold mb-4">➕ Add New Member</h2>
+    <input id="newAdno" class="modern-input mb-3" placeholder="Admission Number">
+    <button class="modern-btn w-full" onclick="createMember()">Create Member →</button>
+    <p class="text-xs mt-3 text-[var(--text-muted)]">Default password: [ADNO]@fath</p>
+  </div>`; 
+}
+
+async function createMember(){ 
+  let adno=document.getElementById('newAdno').value.trim().toUpperCase(); 
+  if(!adno||adno==='ADMINISTRATOR') return; 
+  if(allUsers[adno]){ toast('Already exists','err'); return; } 
+  let newMem=defaultUserStruct(adno); 
+  await window.saveUserToFirestore(adno,newMem); 
+  allUsers[adno]=newMem; 
+  toast(`Member ${adno} created`,'ok'); 
+  document.getElementById('newAdno').value=''; 
+  render(); 
+}
+
+function rAdminApprovals(c){ 
+  let pending=[]; 
+  for(let [id,u] of Object.entries(allUsers)){ 
+    if(id!=='ADMINISTRATOR' && u.achievements) u.achievements.forEach((ach,idx)=>{ if(ach.status==='pending') pending.push({adno:id,idx,ach}); }); 
+  } 
+  c.innerHTML=`<div class="slide-up">
+    <h1 class="text-2xl font-bold mb-5">⏳ Pending Approvals (${pending.length})</h1>
+    ${pending.map(p=>`<div class="modern-card mb-4"><b>🏆 ${p.ach.title}</b><br>👤 ${p.adno}<br>📂 ${p.ach.category}<p class="mt-1 text-[var(--text-muted)]">${p.ach.description||''}</p><div class="flex gap-3 mt-3"><button class="modern-btn" onclick="approveAchievement('${p.adno}',${p.idx})">✅ Approve (+15)</button><button class="modern-btn-outline" onclick="rejectAchievement('${p.adno}',${p.idx})">❌ Reject</button></div></div>`).join('')}
+  </div>`; 
+}
+
+async function approveAchievement(adno,idx){ 
+  let u=allUsers[adno]; 
+  if(u.achievements[idx]){ 
+    u.achievements[idx].status='approved'; 
+    await window.saveUserToFirestore(adno,u); 
+    allUsers[adno]=u; 
+    toast(`+15 pts for ${adno}`,'ok'); 
+    render(); 
+  } 
+}
+
+async function rejectAchievement(adno,idx){ 
+  let u=allUsers[adno]; 
+  u.achievements[idx].status='rejected'; 
+  await window.saveUserToFirestore(adno,u); 
+  allUsers[adno]=u; 
+  toast('Rejected','ok'); 
+  render(); 
+}
+
+// Profile for Members
+function rProfile(c,adno,canEdit){ 
+  let u=allUsers[adno]; 
+  if(!u || u.role === 'admin'){ 
+    c.innerHTML='<div class="modern-card text-center p-10"><i class="fas fa-lock text-6xl mb-4 text-[var(--text-muted)]"></i><p class="text-[var(--text-secondary)]">Profile access is only for members. Admin dashboard is available instead.</p><button class="modern-btn mt-4" onclick="nav(\'dashboard\')">Go to Dashboard</button></div>'; 
+    return; 
+  } 
+  let tabContent = ''; 
+  if(PT==='details') tabContent = profileDetailsTab(adno,u,canEdit); 
+  else if(PT==='skills') tabContent = skillsTab(adno,u,canEdit); 
+  else tabContent = achievementsTab(adno,u,canEdit); 
+  c.innerHTML=`<div class="slide-up">
+    <div class="modern-card mb-5 flex items-center gap-4">${avatarHtml(u,adno,'avatar-lg')}<div><h1 class="text-2xl font-bold">${displayName(u,adno)}</h1><p class="text-emerald-500 font-semibold">${calcPoints(u)} points</p><div class="w-32 h-1.5 bg-[var(--bg-input)] rounded-full mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500" style="width:${Math.min(100, calcPoints(u)/10)}%"></div></div></div></div>
+    <div class="flex gap-2 mb-4"><button class="modern-tab ${PT==='details'?'active':''}" onclick="PT='details';render()">📝 Details</button><button class="modern-tab ${PT==='skills'?'active':''}" onclick="PT='skills';render()">⚡ Skills</button><button class="modern-tab ${PT==='achievements'?'active':''}" onclick="PT='achievements';render()">🏅 Achievements</button></div>
+    <div>${tabContent}</div>
+  </div>`; 
+}
+
+function profileDetailsTab(adno,u,ce){ 
+  let fields=['fullName','dob','class','guardian','motherName','phone','email','bloodGroup','address']; 
+  let html='<div class="modern-card">'; 
+  for(let f of fields) html+=`<div class="mb-3"><label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1">${f}</label><input type="text" class="modern-input" id="f-${f}" value="${u.details[f]||''}" ${ce?'':'readonly'}></div>`; 
+  if(ce) html+=`<div class="mt-5"><button class="modern-btn w-full" onclick="saveDetails('${adno}')"><i class="fas fa-save mr-1"></i> Save to Cloud</button></div>`; 
+  html+='</div>'; 
+  return html; 
+}
+
+async function saveDetails(adno){ 
+  let u=allUsers[adno]; 
+  let fields=['fullName','dob','class','guardian','motherName','phone','email','bloodGroup','address']; 
+  for(let f of fields){ let el=document.getElementById(`f-${f}`); if(el) u.details[f]=el.value; } 
+  await window.saveUserToFirestore(adno,u); 
+  allUsers[adno]=u; 
+  toast('Profile updated in cloud','ok'); 
+  render(); 
+}
+
+function skillsTab(adno,u,ce){ 
+  let html='<div class="modern-card">'; 
+  if(ce) html+=`<div class="flex gap-2 mb-4"><input id="nsk" class="modern-input flex-1" placeholder="New skill"><select id="nsl" class="modern-input w-36"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select><button class="modern-btn" onclick="addSkill('${adno}')">Add</button></div>`; 
+  html+='<div class="flex flex-wrap gap-2">'+(u.skills||[]).map((s,i)=>`<span class="badge badge-member">${s.name} (${s.level})${ce?` <i class="fas fa-times-circle ml-1 cursor-pointer hover:text-red-400" onclick="removeSkill('${adno}',${i})"></i>`:''}</span>`).join('')+'</div></div>'; 
+  return html; 
+}
+
+async function addSkill(adno){ 
+  let name=document.getElementById('nsk')?.value.trim(); 
+  let level=document.getElementById('nsl')?.value; 
+  if(!name) return; 
+  let u=allUsers[adno]; 
+  if(!u.skills) u.skills=[]; 
+  u.skills.push({name,level}); 
+  await window.saveUserToFirestore(adno,u); 
+  allUsers[adno]=u; 
+  render(); 
+  toast('Skill added','ok'); 
+}
+
+async function removeSkill(adno,idx){ 
+  let u=allUsers[adno]; 
+  u.skills.splice(idx,1); 
+  await window.saveUserToFirestore(adno,u); 
+  allUsers[adno]=u; 
+  render(); 
+}
+
+function achievementsTab(adno,u,ce){ 
+  let ach=u.achievements||[]; 
+  let html='<div class="modern-card">'; 
+  if(ce) html+=`<div class="bg-[var(--bg-input)] p-4 rounded-xl mb-5"><input id="nat" class="modern-input mb-2" placeholder="Achievement title"><input id="nad" type="date" class="modern-input mb-2"><select id="nac" class="modern-input mb-2"><option>Academic</option><option>Sports</option><option>Arts</option></select><textarea id="nadc" class="modern-input" placeholder="Description"></textarea><button class="modern-btn w-full mt-3" onclick="addAchievement('${adno}')">📤 Submit for Approval</button></div>`; 
+  for(let a of ach) html+=`<div class="mb-3 p-3 rounded-xl border-l-4 ${a.status==='pending'?'border-amber-500 bg-amber-500/5':a.status==='approved'?'border-emerald-500 bg-emerald-500/5':'border-red-500'}"><b>${a.title}</b> <span class="badge ${a.status==='pending'?'badge-pending':a.status==='approved'?'badge-approved':'badge-rejected'}">${a.status}</span><p class="text-sm mt-1 text-[var(--text-muted)]">${a.description||''}</p>${ce?`<button class="modern-btn-outline mt-2 text-xs p-1" onclick="removeAchievement('${adno}',${ach.indexOf(a)})">Delete</button>`:''}</div>`; 
+  html+='</div>'; 
+  return html; 
+}
+
+async function addAchievement(adno){ 
+  let title=document.getElementById('nat')?.value.trim(); 
+  if(!title) return; 
+  let u=allUsers[adno]; 
+  if(!u.achievements) u.achievements=[]; 
+  u.achievements.push({title, date:document.getElementById('nad')?.value, category:document.getElementById('nac')?.value, description:document.getElementById('nadc')?.value, status:'pending'}); 
+  await window.saveUserToFirestore(adno,u); 
+  allUsers[adno]=u; 
+  render(); 
+  toast('Submitted for approval','ok'); 
+}
+
+async function removeAchievement(adno,idx){ 
+  let u=allUsers[adno]; 
+  u.achievements.splice(idx,1); 
+  await window.saveUserToFirestore(adno,u); 
+  allUsers[adno]=u; 
+  render(); 
+}
+
+// Announcements
+function rAnnounce(c,isAdmin){ 
+  c.innerHTML=`<div>
+    <div class="flex justify-between items-center mb-4"><h1 class="text-2xl font-bold">📢 Announcements</h1>${isAdmin?'<button class="modern-btn" onclick="showAnnModal()"><i class="fas fa-plus mr-1"></i>New</button>':''}</div>
+    ${announcements.map(a=>`<div class="modern-card mb-4"><b>${a.title}</b> ${a.important?'⭐':''}<p class="mt-1 text-[var(--text-secondary)]">${a.content}</p><small class="text-[var(--text-muted)]">${a.date}</small>${isAdmin?` <button class="modern-btn-outline mt-2 text-sm p-1" onclick="deleteAnn('${a.id}')">Delete</button>`:''}</div>`).join('')}
+  </div>`; 
+}
+
+async function deleteAnn(id){ await window.deleteAnnouncementFromFirestore(id); announcements=await window.getAnnouncementsFromFirestore(); render(); }
+
+function showAnnModal(){ 
+  let modal=document.createElement('div'); 
+  modal.className='fixed inset-0 bg-black/70 flex items-center justify-center z-50 fade-in'; 
+  modal.innerHTML=`<div class="bg-[var(--bg-card)] p-6 rounded-2xl w-96"><h3 class="font-bold text-xl mb-3">New Announcement</h3><input id="annTitle" class="modern-input mb-2" placeholder="Title"><textarea id="annContent" class="modern-input mb-2" placeholder="Content"></textarea><label class="flex items-center gap-2"><input type="checkbox" id="annImp"> Important</label><div class="flex gap-3 mt-5"><button class="modern-btn" onclick="postAnnounce()">Post</button><button class="modern-btn-outline" onclick="this.closest('.fixed').remove()">Cancel</button></div></div>`; 
+  document.body.appendChild(modal); 
+}
+
+async function postAnnounce(){ 
+  let title=document.getElementById('annTitle')?.value.trim(); 
+  if(!title) return; 
+  await window.saveAnnouncementToFirestore({title, content:document.getElementById('annContent')?.value, important:document.getElementById('annImp')?.checked, date:new Date().toLocaleDateString(), author:CU, timestamp:Date.now()}); 
+  announcements=await window.getAnnouncementsFromFirestore(); 
+  document.querySelector('.fixed')?.remove(); 
+  render(); 
+  toast('Posted','ok'); 
+}
+
+// Events
+function rEvents(c,isAdmin){ 
+  c.innerHTML=`<div>
+    <div class="flex justify-between items-center mb-4"><h1 class="text-2xl font-bold">📅 Events</h1>${isAdmin?'<button class="modern-btn" onclick="showEventModal()">+ Add</button>':''}</div>
+    ${events.map(e=>`<div class="modern-card mb-4"><b class="text-lg">${e.title}</b><br>📅 ${e.date} ${e.time||''}<br>📍 ${e.venue}<p class="mt-2 text-[var(--text-muted)]">${e.description||''}</p>${isAdmin?`<button class="modern-btn-outline mt-2 text-sm p-1" onclick="deleteEventItem('${e.id}')">Remove</button>`:''}</div>`).join('')}
+  </div>`; 
+}
+
+async function deleteEventItem(id){ await window.deleteEventFromFirestore(id); events=await window.getEventsFromFirestore(); render(); }
+
+function showEventModal(){ 
+  let modal=document.createElement('div'); 
+  modal.className='fixed inset-0 bg-black/70 flex items-center justify-center z-50 fade-in'; 
+  modal.innerHTML=`<div class="bg-[var(--bg-card)] p-6 rounded-2xl w-96"><h3>New Event</h3><input id="evTitle" class="modern-input mb-2" placeholder="Title"><input id="evDate" type="date" class="modern-input mb-2"><input id="evTime" type="time" class="modern-input mb-2"><input id="evVenue" class="modern-input mb-2" placeholder="Venue"><textarea id="evDesc" class="modern-input" placeholder="Description"></textarea><div class="flex gap-3 mt-4"><button class="modern-btn" onclick="addEvent()">Create</button><button class="modern-btn-outline" onclick="this.closest('.fixed').remove()">Cancel</button></div></div>`; 
+  document.body.appendChild(modal); 
+}
+
+async function addEvent(){ 
+  let title=document.getElementById('evTitle')?.value.trim(); 
+  if(!title) return; 
+  await window.saveEventToFirestore({title, date:document.getElementById('evDate')?.value, time:document.getElementById('evTime')?.value, venue:document.getElementById('evVenue')?.value, description:document.getElementById('evDesc')?.value}); 
+  events=await window.getEventsFromFirestore(); 
+  document.querySelector('.fixed')?.remove(); 
+  render(); 
+  toast('Event added','ok'); 
+}
+
+// Leaderboard
+function rLeaderboard(c){ 
+  let members=Object.keys(allUsers).filter(k=>k!=='ADMINISTRATOR').map(adno=>({adno, u:allUsers[adno], pts:calcPoints(allUsers[adno])})).sort((a,b)=>b.pts-a.pts); 
+  c.innerHTML=`<div class="slide-up">
+    <h1 class="text-2xl font-bold mb-5">🏆 Leaderboard</h1>
+    ${members.map((m,i)=>`<div class="modern-card mb-3 flex justify-between items-center"><div><b class="text-xl mr-3 text-emerald-500">${i+1}.</b> ${avatarHtml(m.u,m.adno,'avatar-sm')} <b class="ml-2">${displayName(m.u,m.adno)}</b><br><small class="text-[var(--text-muted)]">${m.adno}</small></div><div class="text-2xl font-bold text-emerald-500">${m.pts}</div></div>`).join('')}
+  </div>`; 
+}
+
+// Documents
+function rDocs(c){ 
+  c.innerHTML=`<div class="slide-up">
+    <h1 class="text-2xl font-bold mb-5">📁 My Documents</h1>
+    <div class="modern-card mb-6"><input type="file" id="docFile" class="modern-input mb-3"><select id="docFolder" class="modern-input mb-3"><option>assignments</option><option>certificates</option><option>notes</option></select><button class="modern-btn" onclick="uploadDoc()">☁️ Upload to Cloud</button><div id="upProg" class="progress-container"><div id="upBar" class="progress-fill"></div></div></div>
+    <div id="fileListDiv" class="grid grid-cols-1 md:grid-cols-2 gap-3">Loading...</div>
+  </div>`; 
+  loadDocsList(); 
+}
+
+async function uploadDoc(){ 
+  let file=document.getElementById('docFile').files[0]; 
+  let folder=document.getElementById('docFolder').value; 
+  if(!file) return; 
+  let progDiv=document.getElementById('upProg'); 
+  let bar=document.getElementById('upBar'); 
+  progDiv.style.display='block'; 
+  window.onUploadProgress=(p)=>{ bar.style.width=p+'%'; }; 
+  try{ await window.uploadFileToFirebase(file, folder, CU); toast('Uploaded to cloud','ok'); document.getElementById('docFile').value=''; progDiv.style.display='none'; bar.style.width='0%'; loadDocsList(); }catch(e){ toast('Upload failed','err'); progDiv.style.display='none'; } 
+}
+
+async function loadDocsList(){ 
+  let files=await window.getUserFilesFromFirebase(CU); 
+  let container=document.getElementById('fileListDiv'); 
+  if(files.length===0){ container.innerHTML='<div class="text-center text-[var(--text-muted)] p-5">No files uploaded yet.</div>'; return; } 
+  let html=''; 
+  for(let f of files) html+=`<div class="modern-card flex items-center justify-between"><div><i class="fas fa-file-pdf text-emerald-500 text-2xl mr-3"></i><span>${f.fileName}</span><div class="text-xs text-[var(--text-muted)]">${(f.fileSize/1024).toFixed(1)} KB</div></div><div class="flex gap-2"><a href="${f.downloadURL}" target="_blank" class="modern-btn-outline text-sm p-2"><i class="fas fa-eye"></i></a><button class="modern-btn-outline text-red-500 text-sm p-2" onclick="deleteFile('${f.id}','${f.storagePath}')"><i class="fas fa-trash"></i></button></div></div>`; 
+  container.innerHTML=html; 
+}
+
+async function deleteFile(id,path){ 
+  if(confirm('Delete from cloud?')){ let ok=await window.deleteFileFromFirebase(id,path); if(ok){ toast('Deleted','ok'); loadDocsList(); }else toast('Failed','err'); } 
+}
+
+async function doLogout(){ 
+  CU=null; 
+  document.getElementById('pg-app').style.display='none'; 
+  document.getElementById('pg-login').style.display='flex'; 
+  document.getElementById('l-user').value=''; 
+  document.getElementById('l-pass').value=''; 
+  allUsers={}; 
+  announcements=[]; 
+  events=[]; 
+}
+
+window.addEventListener('load', ()=>{ console.log('FATH MATES Portal — Ready'); });
+</script>
+</body>
+</html>
